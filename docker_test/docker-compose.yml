@@ -1,0 +1,29 @@
+version: '3'
+networks:
+  bb:
+    driver: bridge
+
+services:
+  chrome:
+    image: aa
+    container_name: aabb-chrome
+    environment:
+      - browser=chromium
+    networks:
+      - bb
+
+  firefox:
+    image: aa
+    container_name: aabb-firefox
+    environment:
+      - browser=firefox
+    networks:
+      - bb
+
+  webkit:
+    image: aa
+    container_name: aabb-webkit
+    environment:
+      - browser=webkit
+    networks:
+      - bb

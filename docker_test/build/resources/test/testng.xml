@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="PlaywrightSuite" parallel="tests" thread-count="2">
+    <test name="FirefoxTest">
+        <parameter name="browser" value="firefox" />
+        <classes>
+            <class name="DockerTest1" />
+            <class name="DockerTest2" />
+
+        </classes>
+    </test>
+
+    <test name="EdgeTest">
+        <parameter name="browser" value="chrome" />
+        <classes>
+            <class name="DockerTest1" />
+            <class name="DockerTest2" />
+        </classes>
+    </test>
+</suite>
+
+<!--        Run Suite: Go you Intellij idea terminal and type/ past (Based on windows) with image aa network bb Container mydockertest-->
+<!--         docker run --rm --name mydockertest --network bb -v "${PWD}:/project" -w "/project" aa ./gradlew -->
+      <!--  If you want to keep the container running and interact with it, drop the &#45;&#45;rm and run a shell instead:
+        docker run -it &#45;&#45;name mydockertest &#45;&#45;network bb -v "${PWD}:/project" -w "/project" aa /bin/bash-->
+

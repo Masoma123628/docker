@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'application'  // For application plugin, if you need it
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+sourceCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.testng:testng:7.4.0'
+    testImplementation 'com.microsoft.playwright:playwright:1.17.0'
+}
+
+// Use TestNG and point to the XML suite file
+test {
+    useTestNG() {
+        suites 'src/test/resources/testng.xml' // <- Make sure this is the correct path
+    }
+}
+
